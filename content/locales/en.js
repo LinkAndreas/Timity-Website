@@ -235,10 +235,10 @@ export default {
   support: {
     eyebrow: 'Free',
     title: 'Every feature. Free.',
-    lede: 'Timity has no paywall and no ads. If you love it, you can support its development with a tip or a subscription — and pick an app icon to say thank you.',
-    iconsLabel: 'Supporter app icons',
+    lede: 'Timity is completely free: every feature and every app icon, with no in-app purchases, no paywall and no ads. Pick the icon you like best.',
+    iconsLabel: 'App icons',
     themes: { classic: 'Classic', sunrise: 'Sunrise', lagoon: 'Lagoon', forest: 'Forest', rose: 'Rose', midnight: 'Midnight', ember: 'Ember' },
-    note: 'Classic is free for everyone. The other icons come with a support subscription, each matched with its own tint.',
+    note: 'Every icon is free for everyone, each matched with its own tint.',
   },
 
   cta: {

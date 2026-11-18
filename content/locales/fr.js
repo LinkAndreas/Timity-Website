@@ -234,10 +234,10 @@ export default {
   support: {
     eyebrow: 'Gratuit',
     title: 'Toutes les fonctions. Gratuites.',
-    lede: 'Timity n’a ni paywall ni publicité. Si vous l’aimez, vous pouvez soutenir son développement par un pourboire ou un abonnement — et choisir une icône en remerciement.',
-    iconsLabel: 'Icônes de soutien',
+    lede: 'Timity est entièrement gratuite : toutes les fonctions et toutes les icônes, sans achats intégrés, sans paywall et sans publicité. Choisissez l’icône qui vous plaît le plus.',
+    iconsLabel: 'Icônes de l’app',
     themes: { classic: 'Classique', sunrise: 'Aube', lagoon: 'Lagon', forest: 'Forêt', rose: 'Rose', midnight: 'Minuit', ember: 'Braise' },
-    note: 'Classique est gratuite pour tous. Les autres icônes accompagnent un abonnement de soutien, chacune avec sa propre couleur d’accent.',
+    note: 'Toutes les icônes sont gratuites pour tous, chacune avec sa propre couleur d’accent.',
   },
 
   cta: {

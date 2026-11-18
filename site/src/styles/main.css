@@ -1524,7 +1524,7 @@ button {
 }
 
 /* ==========================================================================
-   Free, with supporter icons
+   Free, with every app icon
    ========================================================================== */
 .themes {
   display: flex;
@@ -1548,10 +1548,6 @@ button {
 }
 .theme:hover img {
   transform: translateY(-4px) rotate(-3deg);
-}
-.theme--free span {
-  color: var(--ink);
-  font-weight: 600;
 }
 .themes__note {
   margin: 2rem auto 0;

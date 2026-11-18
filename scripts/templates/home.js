@@ -453,7 +453,7 @@ export function renderHome(lang, t) {
         </div>
       </section>
 
-      <!-- Free, with optional support -->
+      <!-- Free, with every app icon -->
       <section class="section" id="support" aria-labelledby="support-title">
         <div class="container">
           <header class="section__header section__header--center">
@@ -464,7 +464,7 @@ export function renderHome(lang, t) {
           <ul class="themes" role="list" aria-label="${t.support.iconsLabel}">
             ${Object.entries(t.support.themes)
               .map(
-                ([id, name]) => `<li class="theme reveal${id === 'classic' ? ' theme--free' : ''}">
+                ([id, name]) => `<li class="theme reveal">
               <img src="${asset(`/images/themes/${id}.webp`)}" width="96" height="96" alt="" loading="lazy" />
               <span>${name}</span>
             </li>`,
