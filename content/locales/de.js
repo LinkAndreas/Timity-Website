@@ -234,10 +234,10 @@ export default {
   support: {
     eyebrow: 'Kostenlos',
     title: 'Jede Funktion. Kostenlos.',
-    lede: 'Timity hat keine Bezahlschranke und keine Werbung. Wenn du die App magst, kannst du ihre Entwicklung mit einem Trinkgeld oder einem Abo unterstützen — und dir als Dankeschön ein App-Symbol aussuchen.',
-    iconsLabel: 'Supporter-App-Symbole',
+    lede: 'Timity ist komplett kostenlos: alle Funktionen und alle App-Symbole — ohne In-App-Käufe, ohne Bezahlschranke und ohne Werbung. Such dir einfach das Symbol aus, das dir am besten gefällt.',
+    iconsLabel: 'App-Symbole',
     themes: { classic: 'Klassisch', sunrise: 'Sonnenaufgang', lagoon: 'Lagune', forest: 'Wald', rose: 'Rosé', midnight: 'Mitternacht', ember: 'Glut' },
-    note: 'Klassisch ist für alle kostenlos. Die anderen Symbole gibt es mit einem Unterstützungs-Abo, jedes mit seiner eigenen Akzentfarbe.',
+    note: 'Alle Symbole sind für alle kostenlos, jedes mit seiner eigenen Akzentfarbe.',
   },
 
   cta: {

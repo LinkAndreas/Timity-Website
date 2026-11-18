@@ -34,7 +34,7 @@ the switcher is remembered and turns this off.
 | `content/legal/privacy.<lang>.html` | Privacy Policy text |
 | `content/site.js` | URLs, App Store ID, developer details, policy effective date, languages |
 | `content/screenshots/<lang>/` | App screenshots, `<screen>-<light\|dark>.webp` |
-| `content/brand/` | App icon (rendered from the app's `Shared/AppIcon.icon`) and the supporter icons |
+| `content/brand/` | App icon (rendered from the app's `Shared/AppIcon.icon`) and the alternative app icons |
 | `scripts/templates/` | Page templates (layout, home, legal) |
 | `scripts/render.mjs` | Renders all pages into `site/` and writes `public/sitemap.xml` |
 | `scripts/build-images.mjs` | Icons, device mockups and the social preview image |

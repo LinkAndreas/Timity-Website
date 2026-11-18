@@ -34,7 +34,7 @@ await sharp(iconSquare).resize(180).png().toFile(path.join(publicDir, 'apple-tou
 await sharp(iconRounded).resize(64).png().toFile(path.join(publicDir, 'favicon.png'));
 await sharp(iconRounded).resize(256).webp({ quality: 90 }).toFile(path.join(publicDir, 'images/icon-256.webp'));
 
-// The app icons supporters can choose (App/Resources/Assets.xcassets/IconPreview-<Name> in the app).
+// The app icons everyone can choose (App/Resources/Assets.xcassets/IconPreview-<Name> in the app).
 await mkdir(path.join(publicDir, 'images/themes'), { recursive: true });
 // The previews are opaque, with white corners, so they're cut to the icon's rounded shape here.
 const themeSize = 160;
