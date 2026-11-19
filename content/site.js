@@ -9,7 +9,6 @@ export const site = {
   url: siteUrl,
   appStoreId,
   appStoreUrl: `https://apps.apple.com/app/id${appStoreId}`,
-  githubUrl: 'https://github.com/LinkAndreas/Timity',
   /** The app's terms of use: Apple's Standard License Agreement, as linked in the app (SupportLinks.swift). */
   termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
   /** The address the app's Send Feedback opens (SettingsView.swift). */
@@ -22,11 +21,11 @@ export const site = {
     email: 'feedback@linkandreas.de',
     // Postal address for the contact block of the privacy policy. Lines are rendered as given;
     // leave empty to omit (the build warns while it is missing).
-    address: [],
+    address: ['Schwarzwaldstr. 22', '76473 Iffezheim', 'Deutschland'],
   },
 
   /** Effective date of the privacy policy (ISO). Update whenever its text changes. */
-  legalEffectiveDate: '2026-11-18',
+  legalEffectiveDate: '2026-11-19',
 
   /** Languages, in switcher order — the app's own. The first is the default at the site root. */
   languages: [

@@ -248,11 +248,11 @@ export default {
   },
 
   footer: {
-    label: 'Mentions légales et contact',
+    label: 'Informations légales et contact',
     privacy: 'Politique de confidentialité',
+    imprint: 'Mentions légales',
     terms: 'Conditions d’utilisation (CLUF standard d’Apple)',
     feedback: 'Envoyer un commentaire',
-    github: 'Open source sur GitHub',
     disclaimer:
       'Apple, le logo Apple, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri et App Store sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.',
   },
@@ -263,5 +263,7 @@ export default {
     otherLanguages: 'Également disponible en',
     privacyTitle: 'Politique de confidentialité',
     privacyDescription: 'Comment Timity traite vos données : pas de compte, pas de serveur à elle, pas de suivi. Les événements restent sur vos appareils et dans votre iCloud privé.',
+    imprintTitle: 'Mentions légales',
+    imprintDescription: 'Mentions légales de Timity : informations sur le prestataire conformément au § 5 DDG.',
   },
 };
