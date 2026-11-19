@@ -19,7 +19,7 @@ const locales = Object.fromEntries(
 checkLocales(locales);
 
 // Start clean, so pages removed from the templates don't linger.
-for (const dir of [...languages.filter((l) => l !== languages[0]), 'privacy']) {
+for (const dir of [...languages.filter((l) => l !== languages[0]), 'privacy', 'imprint']) {
   await rm(path.join(out, dir), { recursive: true, force: true });
 }
 
@@ -35,11 +35,14 @@ async function write(dir, html) {
 for (const lang of languages) {
   const t = locales[lang];
   await write(routes.home(lang), renderHome(lang, t));
-  const body = await readFile(path.join(root, `content/legal/privacy.${lang}.html`), 'utf8');
-  await write(routes.privacy(lang), renderLegal('privacy', lang, t, body));
+  for (const page of ['privacy', 'imprint']) {
+    const body = await readFile(path.join(root, `content/legal/${page}.${lang}.html`), 'utf8');
+    await write(routes[page](lang), renderLegal(page, lang, t, body));
+  }
 }
 
 await writeRedirect('privacy');
+await writeRedirect('imprint');
 
 async function writeRedirect(page) {
   const dir = routes[page](languages[0]).replace(/[^/]+\/$/, '');
@@ -49,7 +52,7 @@ async function writeRedirect(page) {
 }
 
 // Sitemap with hreflang alternates for every localized page.
-const groups = ['home', 'privacy'];
+const groups = ['home', 'privacy', 'imprint'];
 const urls = groups.flatMap((page) =>
   languages.map((lang) => {
     const alternates = languages

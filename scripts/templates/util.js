@@ -8,10 +8,12 @@ export const defaultLanguage = languages[0];
 /**
  * Site-relative output paths (directories, trailing slash) for each page.
  * The privacy policy keeps the /privacy/<lang> path the app links to (SupportLinks.swift).
+ * The legal notice (Impressum) lives at /imprint/<lang>.
  */
 export const routes = {
   home: (lang) => (lang === defaultLanguage ? '' : `${lang}/`),
   privacy: (lang) => `privacy/${lang}/`,
+  imprint: (lang) => `imprint/${lang}/`,
 };
 
 /** A relative href from one page directory to another (or to a file/anchor). */
