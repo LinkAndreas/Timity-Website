@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../content/site.js';
 import { renderHome } from './templates/home.js';
 import { renderLanguageRedirect, renderLegal } from './templates/legal.js';
-import { languages, routes } from './templates/util.js';
+import { renderVersions } from './templates/versions.js';
+import { languages, languageTag, routes } from './templates/util.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, 'site');
@@ -19,7 +20,7 @@ const locales = Object.fromEntries(
 checkLocales(locales);
 
 // Start clean, so pages removed from the templates don't linger.
-for (const dir of [...languages.filter((l) => l !== languages[0]), 'privacy', 'imprint']) {
+for (const dir of [...languages.filter((l) => l !== languages[0]), 'privacy', 'imprint', 'versions']) {
   await rm(path.join(out, dir), { recursive: true, force: true });
 }
 
@@ -39,10 +40,12 @@ for (const lang of languages) {
     const body = await readFile(path.join(root, `content/legal/${page}.${lang}.html`), 'utf8');
     await write(routes[page](lang), renderLegal(page, lang, t, body));
   }
+  await write(routes.versions(lang), renderVersions(lang, t));
 }
 
 await writeRedirect('privacy');
 await writeRedirect('imprint');
+await writeRedirect('versions');
 
 async function writeRedirect(page) {
   const dir = routes[page](languages[0]).replace(/[^/]+\/$/, '');
@@ -52,11 +55,11 @@ async function writeRedirect(page) {
 }
 
 // Sitemap with hreflang alternates for every localized page.
-const groups = ['home', 'privacy', 'imprint'];
+const groups = ['home', 'versions', 'privacy', 'imprint'];
 const urls = groups.flatMap((page) =>
   languages.map((lang) => {
     const alternates = languages
-      .map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${site.url}${routes[page](code)}" />`)
+      .map((code) => `    <xhtml:link rel="alternate" hreflang="${languageTag(code)}" href="${site.url}${routes[page](code)}" />`)
       .join('\n');
     return `  <url>\n    <loc>${site.url}${routes[page](lang)}</loc>\n${alternates}\n  </url>`;
   }),
@@ -80,10 +83,15 @@ function checkLocales(all) {
       ? Object.entries(value).flatMap(([k, v]) => shape(v, prefix ? `${prefix}.${k}` : k))
       : [prefix];
   const reference = new Set(shape(all[languages[0]]));
+  // Plural forms ({ one, other }) may add the extra CLDR categories a language needs, e.g. few and many in Russian.
+  const extraPluralForm = (key) => {
+    const match = key.match(/^(.*)\.(zero|two|few|many)$/);
+    return match !== null && reference.has(`${match[1]}.other`);
+  };
   for (const lang of languages.slice(1)) {
     const keys = new Set(shape(all[lang]));
     const missing = [...reference].filter((k) => !keys.has(k));
-    const extra = [...keys].filter((k) => !reference.has(k));
+    const extra = [...keys].filter((k) => !reference.has(k) && !extraPluralForm(k));
     if (missing.length || extra.length) {
       throw new Error(`Locale "${lang}" differs from "${languages[0]}". Missing: ${missing.join(', ') || '—'}. Extra: ${extra.join(', ') || '—'}.`);
     }

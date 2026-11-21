@@ -1,7 +1,8 @@
 # Timity website
 
 Marketing site for [Timity](https://github.com/LinkAndreas/Timity) — countdowns, count-ups and time calculators for
-iPhone, iPad, Mac and Apple Watch — in English, German, Spanish and French (the app's languages), with its Privacy Policy.
+iPhone, iPad, Mac and Apple Watch — in the app's eleven languages (English, German, Spanish, French, Italian, Brazilian Portuguese, Dutch, Japanese,
+Korean, Simplified Chinese and Russian), with its Privacy Policy.
 Static HTML rendered at build time, built with Vite. Same structure as the
 [ImgZen](https://github.com/LinkAndreas/ImgZen-Website) and [Breathia](https://github.com/LinkAndreas/Breathia-Website)
 websites.
@@ -17,9 +18,11 @@ npm run preview   # serve dist/
 
 | Path | Page |
 |---|---|
-| `/` · `/de/` · `/es/` · `/fr/` | Landing page (English at the root) |
+| `/` · `/de/` · `/es/` · `/fr/` · `/it/` · `/pt-br/` · `/nl/` · `/ja/` · `/ko/` · `/zh/` · `/ru/` | Landing page (English at the root) |
 | `/privacy/<lang>/` | Privacy Policy |
 | `/privacy/` | Forwards to the visitor's language |
+| `/versions/<lang>/` | Version history: every App Store release and its notes |
+| `/versions/` | Forwards to the visitor's language |
 
 The app links to `/privacy/<lang>/` (`SupportLinks.swift`) and to the site itself (`SettingsView.swift`) — keep these
 paths. The terms of use are Apple's Standard EULA, as in the app, so there is no terms page. On a first visit, the
@@ -32,8 +35,9 @@ the switcher is remembered and turns this off.
 |---|---|
 | `content/locales/<lang>.js` | All page copy per language — keys must match `en.js` (checked at build) |
 | `content/legal/privacy.<lang>.html` | Privacy Policy text |
-| `content/site.js` | URLs, App Store ID, developer details, policy effective date, languages |
-| `content/screenshots/<lang>/` | App screenshots, `<screen>-<light\|dark>.webp` |
+| `content/releases.js` | App Store releases and their notes in every language, newest first (version history page) |
+| `content/site.js` | URLs, App Store ID, developer details, policy effective date, languages (URL code, BCP 47 tag, e.g. `pt-br` → `pt-BR`, `zh` → `zh-Hans`) |
+| `content/screenshots/<lang>/` | App screenshots, `<screen>-<light\|dark>.webp`; a language without its own shows the English mockups |
 | `content/brand/` | App icon (rendered from the app's `Shared/AppIcon.icon`) and the alternative app icons |
 | `scripts/templates/` | Page templates (layout, home, legal) |
 | `scripts/render.mjs` | Renders all pages into `site/` and writes `public/sitemap.xml` |

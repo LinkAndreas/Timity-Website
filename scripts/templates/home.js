@@ -2,7 +2,8 @@
 import { site } from '../../content/site.js';
 import devices from '../../content/devices.json' with { type: 'json' };
 import { renderDocument, storeBadge } from './layout.js';
-import { escapeHtml, rel, routes, asset } from './util.js';
+import { existsSync } from 'node:fs';
+import { escapeHtml, languages, languageTag, preferredLanguagesScript, rel, routes, asset } from './util.js';
 
 const deviceSizes = {
   iphone: '(min-width: 960px) 340px, 70vw',
@@ -12,13 +13,25 @@ const deviceSizes = {
 };
 
 /**
+ * The words after a shown number: a plain string, or plural forms keyed by CLDR category
+ * ({ one, few, many, other }) picked for `n` in the page's language.
+ */
+const countWords = (lang, n, words) =>
+  typeof words === 'string' ? words : words[new Intl.PluralRules(languageTag(lang)).select(n)] ?? words.other;
+
+/** Languages without their own mockups (public/images/devices/<lang>/) show the English ones. */
+const mockupLanguage = (lang) =>
+  existsSync(new URL(`../../public/images/devices/${lang}`, import.meta.url)) ? lang : languages[0];
+
+/**
  * A screenshot inside its device frame (composited by scripts/build-images.mjs), taken from the
  * app running in the page's language. It follows the visitor's light/dark appearance.
  */
 function device(lang, kind, name, { alt, className = '', eager = false }) {
   const { width, height, widths } = devices[kind];
-  const set = (scheme) => widths.map((w) => `${asset(`/images/devices/${lang}/${name}-${scheme}-${w}.webp`)} ${w}w`).join(', ');
-  const fallback = asset(`/images/devices/${lang}/${name}-light-${widths[0]}.webp`);
+  const folder = mockupLanguage(lang);
+  const set = (scheme) => widths.map((w) => `${asset(`/images/devices/${folder}/${name}-${scheme}-${w}.webp`)} ${w}w`).join(', ');
+  const fallback = asset(`/images/devices/${folder}/${name}-light-${widths[0]}.webp`);
   const loading = eager ? ' fetchpriority="high"' : ' loading="lazy"';
   return `<figure class="device device--${kind}${className ? ` ${className}` : ''}">
               <picture>
@@ -74,7 +87,7 @@ const languageRedirect = (dir) => `<script>
         try {
           if (localStorage.getItem('timity.lang')) return;
           var supported = ${JSON.stringify(site.languages.map((l) => l.code).slice(1))};
-          var preferred = (navigator.languages || [navigator.language]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+          var preferred = ${preferredLanguagesScript()};
           for (var i = 0; i < preferred.length; i++) {
             if (preferred[i] === '${site.languages[0].code}') return;
             if (supported.indexOf(preferred[i]) !== -1) { location.replace('${dir}' + preferred[i] + '/' + location.hash); return; }
@@ -98,7 +111,7 @@ function maker(t, lang) {
   const tile = (unit) => `<li class="tile"><span class="tile__value" data-unit="${unit}">0</span><span class="tile__label" data-unit-label="${unit}">${units[unit].other}</span></li>`;
   const strings = { units, toGo: tryit.toGo, ago: tryit.ago, today: tryit.today, workdays: tryit.workdays, weekends: tryit.weekends, heartbeats: tryit.heartbeats, presets: tryit.presets, christmasDay: tryit.christmasDay };
 
-  return `<div class="maker" data-maker data-lang="${lang}">
+  return `<div class="maker" data-maker data-lang="${languageTag(lang)}">
               <div class="maker__controls">
                 <div class="field">
                   <label class="field__label" for="maker-name">${tryit.nameLabel}</label>
@@ -146,12 +159,12 @@ function maker(t, lang) {
 }
 
 /** Recreations of the app's widgets, complication and Live Activity, for the "everywhere" showcase. */
-function showcase(t) {
+function showcase(t, lang) {
   const e = t.everywhere;
   return `<div class="showcase" aria-hidden="true">
             <div class="widget widget--lagoon reveal">
               ${badge('airplane', 'glass', 'widget__icon')}
-              <p class="widget__days"><strong>12</strong> ${e.widgetDays}</p>
+              <p class="widget__days"><strong>12</strong> ${countWords(lang, 12, e.widgetDays)}</p>
               <p class="widget__title">${e.widgetTitle}</p>
               <p class="widget__date">${e.widgetDate}</p>
             </div>
@@ -164,7 +177,7 @@ function showcase(t) {
                 </div>
                 <div class="complication complication--rect">
                   <span class="complication__name">${t.hero.cards.birthday.title}</span>
-                  <span class="complication__value">23 ${t.hero.cards.birthday.unit}</span>
+                  <span class="complication__value">23 ${countWords(lang, 23, t.hero.cards.birthday.unit)}</span>
                 </div>
               </div>
               <div class="island">
@@ -176,9 +189,9 @@ function showcase(t) {
             <div class="watch reveal">
               <div class="watch__screen">
                 <p class="watch__time">9:41</p>
-                <div class="watch__row watch__row--lagoon">${badge('airplane', 'glass')}<span><strong>12</strong> ${e.widgetDays}</span></div>
-                <div class="watch__row watch__row--blossom">${badge('cake', 'glass')}<span><strong>23</strong> ${e.widgetDays}</span></div>
-                <div class="watch__row watch__row--green">${badge('leaf', 'glass')}<span><strong>214</strong> ${e.widgetDays}</span></div>
+                <div class="watch__row watch__row--lagoon">${badge('airplane', 'glass')}<span><strong>12</strong> ${countWords(lang, 12, e.widgetDays)}</span></div>
+                <div class="watch__row watch__row--blossom">${badge('cake', 'glass')}<span><strong>23</strong> ${countWords(lang, 23, e.widgetDays)}</span></div>
+                <div class="watch__row watch__row--green">${badge('leaf', 'glass')}<span><strong>214</strong> ${countWords(lang, 214, e.widgetDays)}</span></div>
               </div>
             </div>
           </div>`;
@@ -198,7 +211,7 @@ export function renderHome(lang, t) {
     url: site.url + dir,
     downloadUrl: site.appStoreUrl,
     image: `${site.url}${asset('og-image.png')}`,
-    inLanguage: site.languages.map((l) => l.code),
+    inLanguage: site.languages.map((l) => l.tag),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: site.developer.name },
   };
@@ -219,7 +232,7 @@ export function renderHome(lang, t) {
               <img src="${asset('/images/icon-256.webp')}" width="56" height="56" alt="" class="hero__icon" />
               <span>${t.hero.eyebrow}</span>
             </p>
-            <p class="live intro" data-live data-lang="${lang}" data-day-forms='${JSON.stringify(t.hero.liveDays)}' hidden>
+            <p class="live intro" data-live data-lang="${languageTag(lang)}" data-day-forms='${JSON.stringify(t.hero.liveDays)}' hidden>
               <span class="live__dot" aria-hidden="true"></span>
               <span class="live__label">${t.hero.liveLabel}</span>
               <span class="live__value" data-live-value></span>
@@ -239,11 +252,11 @@ export function renderHome(lang, t) {
             <div class="hero__cards" aria-hidden="true">
               <div class="minicard minicard--blossom">
                 ${badge('cake', 'glass')}
-                <span class="minicard__text"><span class="minicard__value"><strong>23</strong> ${t.hero.cards.birthday.unit}</span><span class="minicard__title">${t.hero.cards.birthday.title}</span></span>
+                <span class="minicard__text"><span class="minicard__value"><strong>23</strong> ${countWords(lang, 23, t.hero.cards.birthday.unit)}</span><span class="minicard__title">${t.hero.cards.birthday.title}</span></span>
               </div>
               <div class="minicard minicard--green">
                 ${badge('leaf', 'glass')}
-                <span class="minicard__text"><span class="minicard__value"><strong>214</strong> ${t.hero.cards.smokeFree.unit}</span><span class="minicard__title">${t.hero.cards.smokeFree.title}</span></span>
+                <span class="minicard__text"><span class="minicard__value"><strong>214</strong> ${countWords(lang, 214, t.hero.cards.smokeFree.unit)}</span><span class="minicard__title">${t.hero.cards.smokeFree.title}</span></span>
               </div>
             </div>
           </div>
@@ -348,7 +361,7 @@ export function renderHome(lang, t) {
             <h2 class="section__title reveal" id="everywhere-title">${t.everywhere.title}</h2>
             <p class="section__lede reveal">${t.everywhere.lede}</p>
           </header>
-          ${showcase(t)}
+          ${showcase(t, lang)}
           <ul class="cards cards--everywhere" role="list">
             ${t.everywhere.cards
               .map(
