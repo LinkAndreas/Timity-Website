@@ -43,7 +43,7 @@ if (liveTimer) {
 
 // Language menus: remember an explicit choice (the default-language home page uses it to
 // skip its browser-language redirect), and close the menu on outside click or Escape.
-document.querySelectorAll('[data-lang]').forEach((link) =>
+document.querySelectorAll('a[data-lang]').forEach((link) =>
   link.addEventListener('click', () => {
     try {
       localStorage.setItem('timity.lang', link.dataset.lang);

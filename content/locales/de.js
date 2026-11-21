@@ -42,8 +42,8 @@ export default {
     liveLabel: 'Neujahr in',
     liveDays: { one: 'Tag', other: 'Tage' },
     cards: {
-      birthday: { title: 'Mamas Geburtstag', unit: 'Tage noch' },
-      smokeFree: { title: 'Rauchfrei', unit: 'Tage her' },
+      birthday: { title: 'Mamas Geburtstag', unit: { one: 'Tag noch', other: 'Tage noch' } },
+      smokeFree: { title: 'Rauchfrei', unit: { one: 'Tag her', other: 'Tage her' } },
     },
   },
 
@@ -58,7 +58,7 @@ export default {
   glance: {
     label: 'Timity auf einen Blick',
     calculators: 'Rechner, jeder beantwortet eine Frage',
-    languages: 'Sprachen: English, Deutsch, Español, Français',
+    languages: 'Sprachen: English, Deutsch, Español, Français, Italiano, Português, Nederlands, 日本語, 한국어, 简体中文, Русский',
     devices: 'Geräte, synchron: iPhone, iPad, Mac, Apple Watch',
     accounts: 'Konten, Werbung oder Tracker',
   },
@@ -163,7 +163,7 @@ export default {
       { title: 'Siri &amp; Kurzbefehle', body: 'Frag, wie lange es noch bis zu einem Ereignis dauert, füge eines per Sprache hinzu oder bau es in deine Kurzbefehle ein.' },
       { title: 'Kontrollzentrum &amp; Spotlight', body: 'Füge ein Ereignis aus dem Kontrollzentrum hinzu und finde jedes über die Suche auf deinem iPhone.' },
     ],
-    widgetDays: 'Tage',
+    widgetDays: { one: 'Tag', other: 'Tage' },
     widgetTitle: 'Reise nach Lissabon',
     widgetDate: 'So., 25. Okt.',
     liveTitle: 'Konzert',
@@ -244,17 +244,25 @@ export default {
     iconAlt: 'Timity-App-Symbol',
     title: 'Lass jeden Moment zählen.',
     lede: 'Timity ist kostenlos im App Store für iPhone, iPad, Mac und Apple Watch.',
-    meta: 'Erfordert iOS 27 oder macOS 27 oder neuer · Auf English, Deutsch, Español und Français',
+    meta: 'Erfordert iOS 27 oder macOS 27 oder neuer · In 11 Sprachen',
   },
 
   footer: {
     label: 'Rechtliches und Kontakt',
+    versions: 'Versionshistorie',
     privacy: 'Datenschutzerklärung',
     imprint: 'Impressum',
     terms: 'Nutzungsbedingungen (Standard-EULA von Apple)',
     feedback: 'Feedback senden',
     disclaimer:
       'Apple, das Apple Logo, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri und App Store sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind.',
+  },
+
+  versions: {
+    title: 'Versionshistorie',
+    lede: 'Was jede Version von Timity im App Store gebracht hat.',
+    description: 'Alle Versionen von Timity im App Store seit 2011 und was sie gebracht haben – für iPhone, iPad, Mac und Apple Watch.',
+    version: 'Version',
   },
 
   legal: {

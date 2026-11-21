@@ -275,6 +275,8 @@ button {
   opacity: 1;
 }
 .nav__cta {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: #fff;
@@ -395,13 +397,26 @@ button {
   right: 0;
   top: calc(100% + 0.5rem);
   z-index: 60;
+  /* Ten languages: one column on phones (the menu opens from a button near the middle, so it
+     has no room to grow wider), two from tablets on, so it stays short; it scrolls should the
+     viewport be too low. */
+  display: grid;
+  gap: 0 0.25rem;
   min-width: 11rem;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 0.4rem;
   border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.35), 0 0 0 1px var(--hairline);
+}
+@media (min-width: 640px) {
+  .lang__menu {
+    grid-template-columns: repeat(2, minmax(9rem, 1fr));
+  }
 }
 .lang--footer .lang__menu {
   top: auto;
