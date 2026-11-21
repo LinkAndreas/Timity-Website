@@ -4,6 +4,78 @@
 
 export const releases = [
   {
+    version: '4.11.0',
+    date: '2026-11',
+    notes: {
+      en: [
+        'See every release of Timity and what it brought in Settings › About › Version History.',
+        'Timity now speaks eleven languages — new are Italian, Portuguese (Brazil), Dutch, Japanese, Korean, Chinese (Simplified) and Russian.',
+        'Siri works in every new language, and Describe It now also understands Italian, Portuguese, Dutch and Russian.',
+        'Days, hours, years and more take the right form in every language, even “1.5 years” for ages on other planets.',
+      ],
+      de: [
+        'Sieh dir unter Einstellungen › Über Timity › Versionshistorie alle Versionen von Timity an und was sie gebracht haben.',
+        'Timity spricht jetzt elf Sprachen – neu sind Italienisch, Portugiesisch (Brasilien), Niederländisch, Japanisch, Koreanisch, Chinesisch (vereinfacht) und Russisch.',
+        'Siri funktioniert in allen neuen Sprachen, und „Beschreiben“ versteht jetzt auch Italienisch, Portugiesisch, Niederländisch und Russisch.',
+        'Tage, Stunden, Jahre und mehr stehen in jeder Sprache in der richtigen Form, auch „1,5 Jahre“ beim Alter auf anderen Planeten.',
+      ],
+      es: [
+        'Consulta todas las versiones de Timity y lo que trajo cada una en Ajustes › Acerca de › Historial de versiones.',
+        'Timity ahora habla once idiomas; los nuevos son italiano, portugués (Brasil), neerlandés, japonés, coreano, chino (simplificado) y ruso.',
+        'Siri funciona en todos los idiomas nuevos, y «Descríbelo» ahora también entiende italiano, portugués, neerlandés y ruso.',
+        'Días, horas, años y más aparecen en la forma correcta en todos los idiomas, incluso «1,5 años» para la edad en otros planetas.',
+      ],
+      fr: [
+        'Retrouve toutes les versions de Timity et ce que chacune a apporté dans Réglages › À propos › Historique des versions.',
+        'Timity parle désormais onze langues : l’italien, le portugais (Brésil), le néerlandais, le japonais, le coréen, le chinois (simplifié) et le russe sont nouveaux.',
+        'Siri fonctionne dans toutes les nouvelles langues, et « Décrire » comprend désormais aussi l’italien, le portugais, le néerlandais et le russe.',
+        'Jours, heures, années et plus encore s’accordent correctement dans chaque langue, même « 1,5 an » pour l’âge sur d’autres planètes.',
+      ],
+      it: [
+        'Scopri tutte le versioni di Timity e cosa ha portato ciascuna in Impostazioni › Info › Cronologia versioni.',
+        'Timity ora parla undici lingue: le nuove sono italiano, portoghese (Brasile), olandese, giapponese, coreano, cinese (semplificato) e russo.',
+        'Siri funziona in tutte le nuove lingue e “Descrivilo” ora capisce anche italiano, portoghese, olandese e russo.',
+        'Giorni, ore, anni e altro ancora nella forma giusta in ogni lingua, anche “1,5 anni” per l’età su altri pianeti.',
+      ],
+      'pt-br': [
+        'Veja todas as versões do Timity e o que cada uma trouxe em Ajustes › Sobre › Histórico de versões.',
+        'O Timity agora fala onze idiomas — os novos são italiano, português (Brasil), holandês, japonês, coreano, chinês (simplificado) e russo.',
+        'A Siri funciona em todos os novos idiomas, e o “Descreva” agora também entende italiano, português, holandês e russo.',
+        'Dias, horas, anos e mais aparecem na forma certa em todos os idiomas, até “1,5 ano” para a idade em outros planetas.',
+      ],
+      nl: [
+        'Bekijk elke versie van Timity en wat die bracht in Instellingen › Info › Versiegeschiedenis.',
+        'Timity spreekt nu elf talen – nieuw zijn Italiaans, Portugees (Brazilië), Nederlands, Japans, Koreaans, Chinees (vereenvoudigd) en Russisch.',
+        'Siri werkt in alle nieuwe talen, en ‘Beschrijf het’ begrijpt nu ook Italiaans, Portugees, Nederlands en Russisch.',
+        'Dagen, uren, jaren en meer staan in elke taal in de juiste vorm, zelfs ‘1,5 jaar’ voor je leeftijd op andere planeten.',
+      ],
+      ja: [
+        '「設定」›「情報」›「バージョン履歴」で、Timityのすべてのリリースとそれぞれの新機能を確認できます。',
+        'Timityが11の言語に対応しました。新たにイタリア語、ポルトガル語（ブラジル）、オランダ語、日本語、韓国語、中国語（簡体字）、ロシア語が加わりました。',
+        'Siriはすべての新しい言語で使えます。「文章で入力」はイタリア語、ポルトガル語、オランダ語、ロシア語も理解するようになりました。',
+        '日、時間、年などの表記がすべての言語で正しくなりました。ほかの惑星での年齢の「1.5年」も同様です。',
+      ],
+      ko: [
+        '설정 › 정보 › 버전 기록에서 Timity의 모든 버전과 각 버전의 새로운 기능을 볼 수 있어요.',
+        '이제 Timity가 11개 언어를 지원해요. 이탈리아어, 포르투갈어(브라질), 네덜란드어, 일본어, 한국어, 중국어(간체), 러시아어가 새로 추가됐어요.',
+        'Siri는 새로 추가된 모든 언어에서 작동하고, ‘설명으로 입력’은 이제 이탈리아어, 포르투갈어, 네덜란드어, 러시아어도 이해해요.',
+        '일, 시간, 연 등이 모든 언어에서 올바르게 표시돼요. 다른 행성에서의 나이 ‘1.5년’도요.',
+      ],
+      zh: [
+        '在“设置”›“关于”›“版本历史”中查看 Timity 的每个版本及其带来的新内容。',
+        'Timity 现支持 11 种语言，新增意大利语、葡萄牙语（巴西）、荷兰语、日语、韩语、简体中文和俄语。',
+        'Siri 支持所有新增语言，“描述”现在也能理解意大利语、葡萄牙语、荷兰语和俄语。',
+        '天、小时、年等在每种语言中都以正确的形式显示，包括其他行星上的年龄“1.5 年”。',
+      ],
+      ru: [
+        'Смотри все версии Timity и что нового в каждой в разделе «Настройки» › «О приложении» › «История версий».',
+        'Timity теперь говорит на одиннадцати языках — новые: итальянский, португальский (Бразилия), нидерландский, японский, корейский, китайский (упрощённый) и русский.',
+        'Siri работает на всех новых языках, а «Описать» теперь понимает итальянский, португальский, нидерландский и русский.',
+        'Дни, часы, годы и другое — в правильной форме на каждом языке, даже «1,5 года» для возраста на других планетах.',
+      ],
+    },
+  },
+  {
     version: '4.10.0',
     date: '2026-11',
     notes: {
