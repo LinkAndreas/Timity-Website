@@ -20,8 +20,8 @@ export default {
     language: 'Idioma',
     chooseLanguage: 'Elegir idioma',
     home: 'Inicio',
-    themeToDark: 'Cambiar al aspecto oscuro',
-    themeToLight: 'Cambiar al aspecto claro',
+    themeToDark: 'Cambiar a apariencia oscura',
+    themeToLight: 'Cambiar a apariencia clara',
   },
 
   nav: {
@@ -42,8 +42,8 @@ export default {
     liveLabel: 'Año Nuevo en',
     liveDays: { one: 'día', other: 'días' },
     cards: {
-      birthday: { title: 'Cumpleaños de mamá', unit: 'días restantes' },
-      smokeFree: { title: 'Sin fumar', unit: 'días atrás' },
+      birthday: { title: 'Cumpleaños de mamá', unit: { one: 'día restante', other: 'días restantes' } },
+      smokeFree: { title: 'Sin fumar', unit: { one: 'día atrás', other: 'días atrás' } },
     },
   },
 
@@ -58,7 +58,7 @@ export default {
   glance: {
     label: 'Timity de un vistazo',
     calculators: 'calculadoras, cada una responde a una pregunta',
-    languages: 'idiomas: English, Deutsch, Español, Français',
+    languages: 'idiomas: English, Deutsch, Español, Français, Italiano, Português, Nederlands, 日本語, 한국어, 简体中文, Русский',
     devices: 'dispositivos sincronizados: iPhone, iPad, Mac, Apple Watch',
     accounts: 'cuentas, anuncios o rastreadores',
   },
@@ -107,10 +107,10 @@ export default {
       {
         title: 'Fechas y plazos',
         items: [
-          ['Tiempo entre fechas', '¿Cuánto hay de una fecha a otra?'],
+          ['Tiempo entre fechas', '¿Cuánto tiempo hay entre dos fechas?'],
           ['Buscar una fecha', '¿Qué fecha será dentro de 90 días?'],
           ['Días laborables', '¿Cuántos días laborables hasta un plazo?'],
-          ['Puentes', '¿Qué días libres dan las pausas más largas?'],
+          ['Puentes', '¿Qué días pedir para el puente más largo?'],
           ['Número de semana', '¿En qué semana del año estamos?'],
           ['Conversor de calendarios', '¿Qué fecha es en el calendario hebreo o islámico?'],
         ],
@@ -120,7 +120,7 @@ export default {
         items: [
           ['Sumar tiempos', '¿Cuánto suman mis tiempos?'],
           ['Horas de trabajo', '¿Cuánto he trabajado y cuánto he ganado?'],
-          ['Zonas horarias', '¿Qué hora es para mis amigos en el extranjero?'],
+          ['Zonas horarias', '¿Qué hora es donde están mis amigos en el extranjero?'],
           ['Llegada del vuelo', '¿A qué hora aterrizo, en hora local?'],
           ['Hora de dormir', '¿A qué hora debería acostarme esta noche?'],
         ],
@@ -128,7 +128,7 @@ export default {
       {
         title: 'Tú y tu familia',
         items: [
-          ['Edad exacta', '¿Qué edad tengo, al día exacto?'],
+          ['Edad exacta', '¿Qué edad tengo exactamente?'],
           ['Hitos', '¿Cuándo cumplo 10.000 días?'],
           ['La vida en semanas', '¿Cuántas semanas he vivido hasta ahora?'],
         ],
@@ -158,12 +158,12 @@ export default {
     cards: [
       { title: 'Widgets', body: 'Tu próximo evento, uno fijado o una lista entera en la pantalla de inicio y en el escritorio del Mac, en tamaño pequeño, mediano y grande.' },
       { title: 'Pantalla bloqueada y esferas', body: 'Un vistazo a tu muñeca o a tu pantalla bloqueada te muestra los días que faltan, con un anillo que se llena a medida que se acerca el día.' },
-      { title: 'Actividades en vivo', body: 'Las últimas horas se cuentan en directo en la pantalla bloqueada y en la Dynamic Island.' },
+      { title: 'Actividades en directo', body: 'Las últimas horas se cuentan en directo en la pantalla bloqueada y en la Dynamic Island.' },
       { title: 'App para Apple Watch', body: 'Tus eventos en la muñeca. Añade nuevos y elimina los antiguos desde ahí mismo.' },
       { title: 'Siri y Atajos', body: 'Pregunta cuánto falta para un evento, añade uno con la voz o inclúyelo en tus propios atajos.' },
       { title: 'Centro de control y Spotlight', body: 'Añade un evento desde el centro de control y encuentra cualquiera buscando en tu iPhone.' },
     ],
-    widgetDays: 'días',
+    widgetDays: { one: 'día', other: 'días' },
     widgetTitle: 'Viaje a Lisboa',
     widgetDate: 'dom, 25 oct',
     liveTitle: 'Concierto',
@@ -244,17 +244,26 @@ export default {
     iconAlt: 'Icono de Timity',
     title: 'Haz que cada momento cuente.',
     lede: 'Timity es gratis en el App Store para iPhone, iPad, Mac y Apple Watch.',
-    meta: 'Requiere iOS 27 o macOS 27 o posterior · Disponible en English, Deutsch, Español y Français',
+    meta: 'Requiere iOS 27 o macOS 27 o posterior · Disponible en 11 idiomas',
   },
 
   footer: {
     label: 'Información legal y contacto',
+    versions: 'Historial de versiones',
     privacy: 'Política de privacidad',
     imprint: 'Aviso legal',
     terms: 'Condiciones de uso (EULA estándar de Apple)',
     feedback: 'Enviar comentarios',
+    source: 'Código abierto',
     disclaimer:
       'Apple, el logotipo de Apple, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri y App Store son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países.',
+  },
+
+  versions: {
+    title: 'Historial de versiones',
+    lede: 'Las novedades de cada versión de Timity en el App Store.',
+    description: 'Todas las versiones de Timity en el App Store desde 2011 y sus novedades, para iPhone, iPad, Mac y Apple Watch.',
+    version: 'Versión',
   },
 
   legal: {

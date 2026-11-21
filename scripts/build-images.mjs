@@ -148,6 +148,8 @@ for (const [kind, device] of Object.entries(devices)) {
   }
   const area = await screenArea(bezelFile);
   for (const lang of languages) {
+    // Languages without screenshots yet show the English mockups (scripts/templates/home.js).
+    if (!existsSync(path.join(screensIn, lang))) continue;
     await mkdir(path.join(devicesOut, lang), { recursive: true });
     for (const name of device.screens) {
       for (const scheme of schemes) {

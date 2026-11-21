@@ -1,7 +1,7 @@
 <p class="legal__intro">
   Timity está desarrollada y gestionada por <strong>{{developerName}}</strong> («nosotros»). Tu privacidad nos
   importa. Esta política de privacidad explica qué información tratan la app Timity para iPhone, iPad, Mac y Apple Watch
-  —y este sitio web—, de conformidad con el Reglamento General de Protección de Datos (RGPD).
+  y este sitio web, de conformidad con el Reglamento General de Protección de Datos (RGPD).
 </p>
 
 <p class="legal__summary">
@@ -19,7 +19,7 @@
 <h2 id="no-collection">2. Sin cuenta, sin servidor, sin seguimiento</h2>
 <ul>
   <li>Timity no requiere ni ofrece una cuenta y nunca te pide tu nombre, tu dirección de correo electrónico ni otros datos de contacto.</li>
-  <li>La app no envía datos a servidores gestionados por nosotros.</li>
+  <li>La app no envía datos a servidores gestionados por nosotros. Solo los informes de fallos que decidas compartir van a nuestro contenedor de iCloud en Apple (apartado 9).</li>
   <li>La app no contiene publicidad, herramientas de análisis, seguimiento o elaboración de perfiles, ni SDK de terceros que recopilen datos.</li>
 </ul>
 
@@ -27,8 +27,8 @@
 <p>Para ofrecer sus funciones, Timity guarda la siguiente información <strong>localmente en tus dispositivos</strong>:</p>
 <ul>
   <li><strong>Eventos:</strong> su título, fecha y hora, repeticiones, colores y símbolos, y todo lo que les añadas: notas, listas de tareas, una foto, listas y recordatorios.</li>
-  <li><strong>Datos de las calculadoras:</strong> por ejemplo, la fecha de nacimiento y la esperanza de vida que introduces en «Vida en semanas» y los lugares que eliges para los horarios del sol.</li>
-  <li><strong>Ajustes:</strong> tus preferencias, como el aspecto, el color de acento, el icono de la app y la región de festivos.</li>
+  <li><strong>Datos de las calculadoras:</strong> por ejemplo, la fecha de nacimiento y la esperanza de vida que introduces en «La vida en semanas» y los lugares que eliges para los horarios del sol.</li>
+  <li><strong>Ajustes:</strong> tus preferencias, como la apariencia, el color de acento, el icono de la app y la región de festivos.</li>
 </ul>
 <p>
   Esta información solo sale de tus dispositivos en los casos descritos en los apartados 4 y 5 y nunca es accesible
@@ -64,7 +64,7 @@
 
 <h2 id="system">7. Recordatorios, widgets, Siri y Spotlight</h2>
 <p>
-  Los recordatorios se programan como notificaciones locales en tu dispositivo. Los widgets, las actividades en vivo
+  Los recordatorios se programan como notificaciones locales en tu dispositivo. Los widgets, las actividades en directo
   y las complicaciones muestran tus eventos en la pantalla de inicio, la pantalla bloqueada y el Apple Watch, y
   Spotlight los indexa en tu dispositivo para que puedas encontrarlos. Si usas Timity con Siri o Atajos, Apple trata
   tus solicitudes conforme a su política de privacidad.
@@ -77,36 +77,79 @@
   (art. 6, apdo. 1, letras b y f del RGPD) y los eliminamos cuando ya no son necesarios.
 </p>
 
-<h2 id="apple-diagnostics">9. Valoraciones y diagnósticos proporcionados por Apple</h2>
+<h2 id="apple-diagnostics">9. Valoraciones, informes de fallos y diagnósticos</h2>
 <p>
   Timity puede pedirte ocasionalmente que valores la app con el diálogo estándar de Apple; Apple trata la valoración
   que envíes. Si has aceptado en los ajustes de tu dispositivo compartir análisis con los desarrolladores de apps,
   Apple puede facilitarnos informes de fallos y estadísticas de uso anonimizados. Con esta información no podemos
   identificarte.
 </p>
+<p>
+  <strong>Informes de fallos de Timity.</strong> Cuando Timity se cierra o se bloquea, o usa un tiempo de procesador,
+  escrituras en disco o tiempo de inicio inusualmente altos, el framework MetricKit de Apple entrega a la app un
+  informe técnico de diagnóstico. Timity guarda en tu dispositivo los 20 informes más recientes. Solo si activas
+  <em>Compartir informes de fallos</em> —que se ofrece durante la configuración inicial y en Ajustes › Privacidad, y
+  está desactivado por defecto— Timity los sube a nuestro contenedor de iCloud en Apple (base de datos pública de
+  CloudKit), donde solo nosotros podemos leerlos. Cada informe contiene el tipo de problema (por ejemplo, cierre
+  inesperado o bloqueo), la versión y el número de compilación de la app, la versión del sistema operativo, el
+  identificador del modelo del dispositivo y los datos de diagnóstico de Apple, como pilas de llamadas técnicas. No
+  contiene ningún nombre, ni eventos o cuentas atrás, ni contactos, ni nada de lo que hayas escrito. Apple asigna a
+  cada registro guardado un identificador seudónimo que crea para esta app; con él no podemos ver tu cuenta de Apple
+  ni tu nombre.
+</p>
+<p>
+  Usamos estos informes únicamente para encontrar y corregir errores. La base jurídica es tu consentimiento (art. 6,
+  apdo. 1, letra a del RGPD; para el acceso a la información de tu dispositivo, § 25, apdo. 1 de la ley alemana
+  TDDDG). Puedes retirarlo en cualquier momento desactivando el ajuste; ello no afecta a la licitud del tratamiento
+  anterior a la retirada. Los informes aún no enviados permanecen en tu dispositivo y se eliminan con la app. Para que
+  eliminemos informes ya enviados, contáctanos (apartado 15). Eliminamos los informes cuando ya no los necesitamos
+  para corregir el error. Se almacenan en Apple (iCloud/CloudKit) (apartado
+  11).
+</p>
 
 <h2 id="website">10. Este sitio web</h2>
 <p>
-  Este sitio web no usa cookies ni herramientas de análisis o seguimiento, ni fuentes de terceros. Cuando lo
-  visitas, el servidor que lo aloja trata automáticamente la información técnica que envía tu navegador —como tu
-  dirección IP, la fecha y hora de la solicitud, la página solicitada y el tipo de navegador— para servir el sitio
-  web y mantenerlo seguro (art. 6, apdo. 1, letra f del RGPD). Estos registros del servidor no se combinan con otros
-  datos.
+  Este sitio web no instala cookies ni utiliza herramientas de análisis o seguimiento ni fuentes de terceros.
+  Funciona en un servidor virtual que alquilamos a Hostinger (Hostinger International Ltd., 61 Lordou Vironos
+  Street, 6023 Lárnaca, Chipre); el servidor se encuentra en Fráncfort, Alemania. Se entrega a través de la red de
+  Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, EE. UU.): cada solicitud a
+  timity.linkandreas.de pasa por Cloudflare, que proporciona la conexión HTTPS cifrada, reenvía la solicitud a nuestro
+  servidor a través de un túnel seguro y lo protege frente a ataques y sobrecargas.
+</p>
+<p>
+  Cuando abres el sitio web, tu navegador transmite necesariamente información técnica, como tu dirección IP, la
+  fecha y hora de la solicitud, la página o el archivo solicitado, la página de procedencia y el tipo y la versión de
+  tu navegador. Cloudflare y nuestro servidor tratan esta información únicamente para entregar el sitio web y
+  mantenerlo seguro y estable (art. 6, apdo. 1, letra f del RGPD; nuestro interés legítimo es un sitio web seguro y que funcione).
+  El servidor web de nuestro servidor virtual no escribe registros de acceso. Cloudflare trata los datos de conexión para entregar y proteger el sitio web y también puede pedir a tu navegador que le notifique las conexiones fallidas (Network Error
+  Logging).
+  Para la zona linkandreas.de también está activa la ofuscación de correo electrónico de Cloudflare (Email
+  Obfuscation): Cloudflare reescribe los enlaces de correo electrónico de estas páginas para que los programas
+  automatizados no puedan recopilar fácilmente las direcciones, y un pequeño script de Cloudflare los descodifica de
+  nuevo en tu navegador. No se tratan más datos personales que los descritos anteriormente.
 </p>
 
 <h2 id="transfers">11. Destinatarios y transferencias internacionales</h2>
 <p>
   No vendemos, alquilamos ni compartimos datos personales. Aparte de los servicios de Apple descritos —iCloud, el
   servicio de mapas de Apple y Siri—, que usas conforme a las condiciones de Apple y que Apple puede
-  prestar fuera del Espacio Económico Europeo, no se comunican datos a terceros. Nosotros no transferimos datos
-  personales a países fuera del Espacio Económico Europeo.
+  prestar fuera del Espacio Económico Europeo, no se comunican a terceros datos de la app. Para este sitio web, los
+  siguientes proveedores de servicios tratan datos:
+  Hostinger, que opera el servidor virtual, y Cloudflare, que entrega y protege el sitio web (apartado 10). Los informes de fallos que compartes se almacenan en Apple (iCloud/CloudKit, apartado 9).
+</p>
+<p>
+  Salvo los informes de fallos que compartes, nosotros no transferimos datos personales de la app a países fuera del Espacio Económico Europeo; Apple puede almacenar y tratar esos informes en EE. UU. o en otros países fuera del Espacio Económico Europeo y se basa para ello en el Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea.
+  Cloudflare, Inc. tiene su sede en EE. UU. y opera una red global, por lo que los datos de conexión de las visitas
+  a este sitio web pueden tratarse en EE. UU. o en otros países fuera del Espacio Económico Europeo. Cloudflare está
+  certificada conforme al Marco de Privacidad de Datos UE-EE. UU. (EU–U.S. Data Privacy Framework), para el que la
+  Comisión Europea ha adoptado una decisión de adecuación (art. 45 del RGPD).
 </p>
 
 <h2 id="rights">12. Tus derechos</h2>
 <p>
   Según el RGPD, tienes derecho de acceso (art. 15), rectificación (art. 16), supresión (art. 17), limitación del
   tratamiento (art. 18), portabilidad de los datos (art. 20) y oposición (art. 21). Como no conservamos datos
-  personales procedentes de la app —salvo tu correo, si nos escribes—, el propio diseño de la app hace efectivos la
+  personales procedentes de la app —salvo tu correo, si nos escribes, y los informes de fallos que compartes—, el propio diseño de la app hace efectivos la
   mayoría de estos derechos: tus datos permanecen en tus dispositivos y en tu iCloud, donde puedes verlos,
   exportarlos y eliminarlos.
 </p>

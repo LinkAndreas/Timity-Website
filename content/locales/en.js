@@ -43,8 +43,8 @@ export default {
     liveLabel: 'New Year in',
     liveDays: { one: 'day', other: 'days' },
     cards: {
-      birthday: { title: 'Mum’s Birthday', unit: 'days to go' },
-      smokeFree: { title: 'Smoke-Free', unit: 'days ago' },
+      birthday: { title: 'Mum’s Birthday', unit: { one: 'day to go', other: 'days to go' } },
+      smokeFree: { title: 'Smoke-Free', unit: { one: 'day ago', other: 'days ago' } },
     },
   },
 
@@ -59,7 +59,7 @@ export default {
   glance: {
     label: 'Timity at a glance',
     calculators: 'calculators, each answering one question',
-    languages: 'languages: English, Deutsch, Español, Français',
+    languages: 'languages: English, Deutsch, Español, Français, Italiano, Português, Nederlands, 日本語, 한국어, 简体中文, Русский',
     devices: 'devices, in sync: iPhone, iPad, Mac, Apple Watch',
     accounts: 'accounts, ads or trackers',
   },
@@ -164,7 +164,7 @@ export default {
       { title: 'Siri &amp; Shortcuts', body: 'Ask how long until an event, add one by voice, or build it into your own shortcuts.' },
       { title: 'Control Center &amp; Spotlight', body: 'Add an event from Control Center, and find any of them by searching your iPhone.' },
     ],
-    widgetDays: 'days',
+    widgetDays: { one: 'day', other: 'days' },
     widgetTitle: 'Trip to Lisbon',
     widgetDate: 'Sun, Oct 25',
     liveTitle: 'Concert',
@@ -245,17 +245,26 @@ export default {
     iconAlt: 'Timity app icon',
     title: 'Make every moment count.',
     lede: 'Timity is free on the App Store for iPhone, iPad, Mac and Apple Watch.',
-    meta: 'Requires iOS 27 or macOS 27 or later · Available in English, Deutsch, Español and Français',
+    meta: 'Requires iOS 27 or macOS 27 or later · Available in 11 languages',
   },
 
   footer: {
     label: 'Legal and contact',
+    versions: 'Version History',
     privacy: 'Privacy Policy',
     imprint: 'Legal Notice',
     terms: 'Terms of Use (Apple’s Standard EULA)',
     feedback: 'Send Feedback',
+    source: 'Open Source',
     disclaimer:
       'Apple, the Apple logo, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.',
+  },
+
+  versions: {
+    title: 'Version history',
+    lede: 'What’s new in each version of Timity on the App Store.',
+    description: 'Every Timity release on the App Store since 2011 and what it brought — for iPhone, iPad, Mac and Apple Watch.',
+    version: 'Version',
   },
 
   legal: {
