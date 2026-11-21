@@ -254,6 +254,7 @@ export default {
     imprint: '법적 고지',
     terms: '이용 약관(Apple 표준 EULA)',
     feedback: '피드백 보내기',
+    source: '오픈 소스',
     disclaimer:
       'Apple, Apple 로고, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri 및 App Store는 미국과 기타 국가에서 등록된 Apple Inc.의 상표예요.',
   },

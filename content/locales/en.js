@@ -255,6 +255,7 @@ export default {
     imprint: 'Legal Notice',
     terms: 'Terms of Use (Apple’s Standard EULA)',
     feedback: 'Send Feedback',
+    source: 'Open Source',
     disclaimer:
       'Apple, the Apple logo, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.',
   },

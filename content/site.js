@@ -13,6 +13,7 @@ export const site = {
   termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
   /** The address the app's Send Feedback opens (SettingsView.swift). */
   feedbackEmail: 'feedback@linkandreas.de',
+  sourceUrl: 'https://github.com/LinkAndreas/Timity',
   privacyEmail: 'privacy@linkandreas.de',
 
   /** The provider of the app, named in the privacy policy. */

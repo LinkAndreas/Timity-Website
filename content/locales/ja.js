@@ -255,6 +255,7 @@ export default {
     imprint: '法的表示',
     terms: '利用規約（Appleの標準EULA）',
     feedback: 'フィードバックを送信',
+    source: 'オープンソース',
     disclaimer:
       'Apple、Appleのロゴ、Apple Watch、iPad、iPhone、Mac、macOS、iCloud、Siri、App Storeは、米国およびその他の国や地域で登録されたApple Inc.の商標です。',
   },

@@ -259,6 +259,7 @@ export default {
     imprint: 'Выходные данные',
     terms: 'Условия использования (стандартное лицензионное соглашение Apple)',
     feedback: 'Отправить отзыв',
+    source: 'Открытый код',
     disclaimer:
       'Apple, логотип Apple, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri и App Store являются товарными знаками Apple Inc., зарегистрированными в США и других странах.',
   },

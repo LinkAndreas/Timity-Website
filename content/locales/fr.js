@@ -254,6 +254,7 @@ export default {
     imprint: 'Mentions légales',
     terms: 'Conditions d’utilisation (CLUF standard d’Apple)',
     feedback: 'Envoyer un commentaire',
+    source: 'Open source',
     disclaimer:
       'Apple, le logo Apple, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri et App Store sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.',
   },

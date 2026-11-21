@@ -254,6 +254,7 @@ export default {
     imprint: 'Juridische informatie',
     terms: 'Gebruiksvoorwaarden (standaard-EULA van Apple)',
     feedback: 'Stuur feedback',
+    source: 'Open source',
     disclaimer:
       'Apple, het Apple-logo, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri en App Store zijn handelsmerken van Apple Inc., geregistreerd in de VS en andere landen.',
   },

@@ -254,6 +254,7 @@ export default {
     imprint: '法律声明',
     terms: '使用条款（Apple 标准 EULA）',
     feedback: '发送反馈',
+    source: '开源',
     disclaimer:
       'Apple、Apple 标志、Apple Watch、iPad、iPhone、Mac、macOS、iCloud、Siri 和 App Store 是 Apple Inc. 在美国和其他国家和地区注册的商标。',
   },

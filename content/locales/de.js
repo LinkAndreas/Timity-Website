@@ -254,6 +254,7 @@ export default {
     imprint: 'Impressum',
     terms: 'Nutzungsbedingungen (Standard-EULA von Apple)',
     feedback: 'Feedback senden',
+    source: 'Open Source',
     disclaimer:
       'Apple, das Apple Logo, Apple Watch, iPad, iPhone, Mac, macOS, iCloud, Siri und App Store sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind.',
   },
