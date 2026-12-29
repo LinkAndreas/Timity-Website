@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../content/site.js';
 import { renderHome } from './templates/home.js';
 import { renderLanguageRedirect, renderLegal } from './templates/legal.js';
+import { renderNotFound } from './templates/not-found.js';
 import { renderVersions } from './templates/versions.js';
 import { languages, languageTag, routes } from './templates/util.js';
 
@@ -47,6 +48,8 @@ await writeRedirect('privacy');
 await writeRedirect('imprint');
 await writeRedirect('versions');
 
+await writeFile(path.join(out, '404.html'), renderNotFound());
+
 async function writeRedirect(page) {
   const dir = routes[page](languages[0]).replace(/[^/]+\/$/, '');
   const file = path.join(out, dir, 'index.html');
@@ -60,6 +63,7 @@ const urls = groups.flatMap((page) =>
   languages.map((lang) => {
     const alternates = languages
       .map((code) => `    <xhtml:link rel="alternate" hreflang="${languageTag(code)}" href="${site.url}${routes[page](code)}" />`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${routes[page](languages[0])}" />`)
       .join('\n');
     return `  <url>\n    <loc>${site.url}${routes[page](lang)}</loc>\n${alternates}\n  </url>`;
   }),
